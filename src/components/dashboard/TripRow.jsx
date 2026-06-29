@@ -131,6 +131,12 @@ export default function TripRow({ trip }) {
               >
                 Lihat Detail
               </button>
+              <button
+                onClick={() => navigate(`/submit/${trip.id}`)}
+                className="text-[13px] text-text-muted hover:text-brand hover:underline focus:outline-none"
+              >
+                Buka Halaman PPTK →
+              </button>
             </>
           )}
         </div>
@@ -202,6 +208,12 @@ export default function TripRow({ trip }) {
                 className="min-h-[48px] text-sm text-brand px-3 py-2 rounded-md hover:bg-brand-light transition-colors focus:outline-none focus:ring-2 focus:ring-brand"
               >
                 Lihat Detail
+              </button>
+              <button
+                onClick={() => navigate(`/submit/${trip.id}`)}
+                className="w-full text-left text-[13px] text-text-muted hover:text-brand hover:underline focus:outline-none pt-1"
+              >
+                Buka Halaman PPTK →
               </button>
             </>
           )}

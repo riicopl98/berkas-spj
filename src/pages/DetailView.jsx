@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import TripHeader from '../components/detail/TripHeader';
 import DocumentChecklist from '../components/detail/DocumentChecklist';
@@ -51,6 +51,25 @@ export default function DetailView() {
           <EventTimeline events={trip.events} />
         </div>
       </div>
+
+      {/* Action bar — tampil untuk trip menunggu */}
+      {trip.status === 'menunggu' && (
+        <div className="mt-5 bg-status-blue-bg border border-status-blue/20 rounded-lg px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <p className="text-[13px] font-semibold text-status-blue">Halaman Pengumpulan PPTK</p>
+            <p className="text-[12px] text-text-muted mt-0.5">
+              Bagikan link ini ke {trip.traveler.name} untuk mengunggah dokumen.
+            </p>
+          </div>
+          <button
+            onClick={() => navigate(`/submit/${trip.id}`)}
+            className="flex items-center gap-2 bg-status-blue text-white font-semibold text-sm px-4 py-2.5 rounded-md hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-status-blue focus:ring-offset-2 whitespace-nowrap"
+          >
+            <ExternalLink size={15} />
+            Buka Halaman PPTK
+          </button>
+        </div>
+      )}
     </div>
   );
 }
